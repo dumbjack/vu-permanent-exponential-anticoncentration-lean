@@ -1,0 +1,91 @@
+version: v0.4
+project:
+  name: Exponential Anticoncentration of the Permanent of a Random Sign Matrix
+  description: Lean 4 formalization of Hunter, Kwan, and Sauermann (2025), proving
+    that the permanent of an n x n uniformly random +/-1 matrix satisfies P(per(M_n)
+    = x) <= exp(-c * n) for an absolute constant c > 0, every n >= 1, and every integer
+    x.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.PR
+  - math.CO
+  msc2020:
+  - 15B52
+  - 60C05
+  - 05A16
+sources:
+- title: Exponential anticoncentration of the permanent
+  authors:
+  - Zach Hunter
+  - Matthew Kwan
+  - Lisa Sauermann
+  location: arXiv:2509.22577 (2025)
+  type: paper
+  relationship: formalizes
+  note: Proves Theorem 1.1 / Theorem 1.2 (exponential anticoncentration of the permanent
+    of a uniformly random +/-1 matrix via relative Kesten-Rogozin-Halasz anticoncentration,
+    Laplace expansion recursion, and event decomposition).
+- title: Recent progress in combinatorial random matrix theory
+  authors:
+  - Van H. Vu
+  location: arXiv:2005.02797 (2020), Conjecture 6.12
+  type: paper
+  relationship: references
+  note: Conjecture 6.12 on the singularity and anticoncentration of the permanent
+    of random sign matrices.
+- title: google-deepmind/formal-conjectures (FormalConjectures/Arxiv/2005.02797/ZeroPermanent.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/374e25f372e307c1ba4b994f8cceec6167619b39/FormalConjectures/Arxiv/2005.02797/ZeroPermanent.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Arxiv.«2005.02797».vu_permanent.variants.exponential
+    (aliased as Arxiv.vu_permanent.variants.exponential for Palomar comparator target
+    validation).'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/374e25f372e307c1ba4b994f8cceec6167619b39/FormalConjectures/Arxiv/2005.02797/ZeroPermanent.lean
+  relationship: adapts
+  note: Adapted Arxiv.«2005.02797».vu_permanent.variants.exponential (and canonical-identifier
+    alias Arxiv.vu_permanent.variants.exponential) from upstream commit 374e25f372e307c1ba4b994f8cceec6167619b39.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Arxiv.«2005.02797».vu_permanent.variants.exponential
+    (and canonical alias Arxiv.vu_permanent.variants.exponential) from google-deepmind/formal-conjectures
+    (0 sorry in Solution.lean; Challenge.lean intentionally retains the sorry placeholder
+    for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Arxiv
+  statements:
+  - name: vu_permanent.variants.exponential
+    status: exact
+    note: Canonical-identifier alias of Arxiv.«2005.02797».vu_permanent.variants.exponential;
+      both declarations match FormalConjectures/Arxiv/2005.02797/ZeroPermanent.lean
+      at commit 374e25f372e307c1ba4b994f8cceec6167619b39 verbatim.
